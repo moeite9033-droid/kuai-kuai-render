@@ -1,6 +1,7 @@
 .vscode/**
 .github/**
 src/**
+media/demo.gif
 .gitignore
 tsconfig.json
 **/*.ts

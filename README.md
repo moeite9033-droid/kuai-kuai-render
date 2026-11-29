@@ -2,6 +2,8 @@
 
 VS Code extension of a 3D 乖乖 (Kuai Kuai) render
 
+![VS Code Kuai Kuai 3D preview](media/demo.gif)
+
 ## Setting
 
 ```json
