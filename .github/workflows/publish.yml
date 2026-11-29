@@ -48,3 +48,6 @@ jobs:
 
       - name: Publish to VS Code Marketplace (OIDC)
         run: npx @vscode/vsce publish --oidc
+
+      - name: Publish to Open VSX (OIDC)
+        run: npx ovsx publish *.vsix --trusted-publishing
