@@ -25,6 +25,6 @@ npx @vscode/vsce package
 ```
 
 ## Assets & Licensing
-Extension source code is licensed under the MIT License. Third-party assets retain their respective rights:
-- 3D mesh (`media/chip_bag.glb`): Bowen154 — [*Package Low*](https://sketchfab.com/3d-models/package-low-fb44add4533149ab9dc559ec34d1b96c), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (modified: extracted single bag mesh with custom UV texture).
+Extension source code is licensed under the MIT License (`LICENSE`). Third-party assets retain their respective rights:
+- 3D mesh (`media/chip_bag.glb`): *Package Low* by Bowen154 (`https://sketchfab.com/3d-models/package-low-fb44add4533149ab9dc559ec34d1b96c`), licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Modifications: extracted a single bag mesh from the original scene and replaced its original material/textures with a custom UV texture map.
 - UV texture (`media/bag_texture.webp`): Photograph of physical Kuai Kuai (乖乖) packaging. All Kuai Kuai artwork, characters, and trademarks belong to Kuai Kuai Co., Ltd. (乖乖股份有限公司) and are included for personal/non-commercial display only.
