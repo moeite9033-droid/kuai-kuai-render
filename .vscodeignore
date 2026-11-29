@@ -1,0 +1,13 @@
+.vscode/**
+src/**
+.gitignore
+tsconfig.json
+**/*.ts
+node_modules/three/**
+!node_modules/three/package.json
+!node_modules/three/LICENSE
+!node_modules/three/build/three.module.js
+!node_modules/three/examples/jsm/loaders/GLTFLoader.js
+!node_modules/three/examples/jsm/controls/OrbitControls.js
+!node_modules/three/examples/jsm/environments/RoomEnvironment.js
+!node_modules/three/examples/jsm/utils/BufferGeometryUtils.js

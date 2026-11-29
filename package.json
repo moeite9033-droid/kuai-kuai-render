@@ -1,0 +1,54 @@
+{
+  "name": "vscode-kuai-kuai",
+  "displayName": "VS Code Kuai Kuai (乖乖 3D)",
+  "description": "Minimal 3D Kuai Kuai turntable inside the VS Code sidebar.",
+  "version": "1.0.0",
+  "publisher": "kuaikuai-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "vscode-kuai-kuai.renderView",
+          "name": "乖乖"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Kuai Kuai",
+      "properties": {
+        "kuaiKuai.blessingText": {
+          "type": "string",
+          "default": "乖乖",
+          "description": "Custom blessing text printed on the front 造句包 box."
+        },
+        "kuaiKuai.expiryDate": {
+          "type": "string",
+          "default": "20270604 B6",
+          "description": "Custom expiry date printed on the top-left back label."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.11.0",
+    "typescript": "^5.6.0"
+  }
+}

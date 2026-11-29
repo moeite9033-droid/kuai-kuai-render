@@ -1,0 +1,26 @@
+# vscode-kuai-kuai
+
+VS Code extension of a 3D 乖乖 (Kuai Kuai) render
+
+## Setting
+
+```json
+{
+  "kuaiKuai.blessingText": "乖乖",
+  "kuaiKuai.expiryDate": "20270604 B6"
+}
+```
+
+## Run / Package
+
+```bash
+npm install
+npm run compile
+# Press F5 in VS Code to launch, or package a .vsix:
+npx @vscode/vsce package
+```
+
+## Assets & Licensing
+Extension source code is licensed under the MIT License. Third-party assets retain their respective rights:
+- 3D mesh (`media/chip_bag.glb`): Bowen154 — [*Package Low*](https://sketchfab.com/3d-models/package-low-fb44add4533149ab9dc559ec34d1b96c), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (modified: extracted single bag mesh with custom UV texture).
+- UV texture (`media/bag_texture.webp`): Photograph of physical Kuai Kuai (乖乖) packaging. All Kuai Kuai artwork, characters, and trademarks belong to Kuai Kuai Co., Ltd. (乖乖股份有限公司) and are included for personal/non-commercial display only.
