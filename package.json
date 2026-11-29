@@ -2,7 +2,7 @@
   "name": "vscode-kuai-kuai",
   "displayName": "VS Code 乖乖 Kuai Kuai",
   "description": "VS Code extension interactive display of a 3D 乖乖 (Kuai Kuai) render",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "publisher": "ZuoRenChen",
   "license": "MIT",
   "repository": {
