@@ -2,9 +2,12 @@
 
 [![VS Code Marketplace](https://vsmarketplacebadges.dev/version/ZuoRenChen.vscode-kuai-kuai.svg)](https://marketplace.visualstudio.com/items?itemName=ZuoRenChen.vscode-kuai-kuai)
 
-VS Code extension displaying a 3D 乖乖 (Kuai Kuai) render
+VS Code extension interactive display of a 3D 乖乖 (Kuai Kuai) render
 
-![VS Code Kuai Kuai 3D preview](media/demo.gif)
+![VS Code Kuai Kuai 3D preview](media/vscode_screen_record.gif)
+
+- [3D Render (GIF)](media/demo.gif)
+- [3D Render (MP4)](media/demo.mp4)
 
 ## Setting
 
