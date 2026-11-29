@@ -3,6 +3,7 @@
 src/**
 media/demo.gif
 media/demo.mp4
+media/vscode_screen_record.gif
 .gitignore
 tsconfig.json
 **/*.ts
