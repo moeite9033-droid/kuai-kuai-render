@@ -1,10 +1,14 @@
 {
   "name": "vscode-kuai-kuai",
-  "displayName": "VS Code Kuai Kuai (乖乖 3D)",
-  "description": "Minimal 3D Kuai Kuai turntable inside the VS Code sidebar.",
+  "displayName": "VS Code 乖乖 Kuai Kuai",
+  "description": "VS Code extension of a 3D 乖乖 (Kuai Kuai) render",
   "version": "1.0.0",
-  "publisher": "kuaikuai-dev",
+  "publisher": "ZuoRenChen",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zuorenchen/vscode-kuai-kuai.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -29,7 +33,7 @@
         "kuaiKuai.blessingText": {
           "type": "string",
           "default": "乖乖",
-          "description": "Custom blessing text printed on the front 造句包 box."
+          "description": "Custom blessing text printed on the front 造句包."
         },
         "kuaiKuai.expiryDate": {
           "type": "string",
