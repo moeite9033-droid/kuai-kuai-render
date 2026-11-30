@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- License attribution footer at the bottom of the web app (`web/index.html`) with code, 3D mesh, and packaging artwork notices.
+- Automated `CHANGELOG.md` release promotion (`[Unreleased]` → versioned heading and compare links) in `.github/workflows/publish.yml`.
+
 ### Changed
 - Rebuilt `media/bag_texture.webp` from the original packaging photo with perspective rectification, solid color-matched fills for the missing top/bottom/side seals (removing stretched edges), and a cleaned expiry date box.
 - Adjusted 3D bag proportions and text overlay positions (`blessingText` and `expiryDate`) in `media/kuaiKuaiRenderer.js` to match the real packaging aspect ratio.
