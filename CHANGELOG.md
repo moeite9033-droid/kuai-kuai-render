@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-30
+
 ### Added
 
 - Push formatting workflow (`.github/workflows/format.yml`) using Prettier default settings with `.prettierignore`.
@@ -80,7 +82,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Configurable `kuaiKuai.blessingText` and `kuaiKuai.expiryDate` settings rendered onto the 3D bag texture.
 - Extension icon (`media/icon.png`), demo GIF (`media/demo.gif`), MIT `LICENSE`, and VS Code Marketplace OIDC publishing workflow.
 
-[Unreleased]: https://github.com/zuorenchen/kuai-kuai-render/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/zuorenchen/kuai-kuai-render/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/zuorenchen/kuai-kuai-render/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/zuorenchen/kuai-kuai-render/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/zuorenchen/kuai-kuai-render/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/zuorenchen/kuai-kuai-render/compare/v1.0.3...v1.0.4
