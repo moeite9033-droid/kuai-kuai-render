@@ -1,20 +1,20 @@
-import * as crypto from 'crypto';
-import * as vscode from 'vscode';
+import * as crypto from "crypto";
+import * as vscode from "vscode";
 
-const VIEW_ID = 'vscode-kuai-kuai.renderView';
-const DEFAULT_BLESSING = '乖乖';
-const DEFAULT_EXPIRY = '20270604';
+const VIEW_ID = "vscode-kuai-kuai.renderView";
+const DEFAULT_BLESSING = "乖乖";
+const DEFAULT_EXPIRY = "20270604";
 
 export function activate(context: vscode.ExtensionContext) {
   let activeView: vscode.WebviewView | undefined;
 
   const syncConfig = () => {
     if (!activeView) return;
-    const cfg = vscode.workspace.getConfiguration('kuaiKuai');
+    const cfg = vscode.workspace.getConfiguration("kuaiKuai");
     activeView.webview.postMessage({
-      type: 'config',
-      blessingText: cfg.get<string>('blessingText', DEFAULT_BLESSING),
-      expiryDate: cfg.get<string>('expiryDate', DEFAULT_EXPIRY),
+      type: "config",
+      blessingText: cfg.get<string>("blessingText", DEFAULT_BLESSING),
+      expiryDate: cfg.get<string>("expiryDate", DEFAULT_EXPIRY),
     });
   };
 
@@ -24,15 +24,15 @@ export function activate(context: vscode.ExtensionContext) {
       view.webview.options = {
         enableScripts: true,
         localResourceRoots: [
-          vscode.Uri.joinPath(context.extensionUri, 'media'),
-          vscode.Uri.joinPath(context.extensionUri, 'shared'),
-          vscode.Uri.joinPath(context.extensionUri, 'webview'),
-          vscode.Uri.joinPath(context.extensionUri, 'node_modules', 'three'),
+          vscode.Uri.joinPath(context.extensionUri, "media"),
+          vscode.Uri.joinPath(context.extensionUri, "shared"),
+          vscode.Uri.joinPath(context.extensionUri, "webview"),
+          vscode.Uri.joinPath(context.extensionUri, "node_modules", "three"),
         ],
       };
       view.webview.html = renderHtml(view.webview, context.extensionUri);
       view.webview.onDidReceiveMessage((msg: { type?: string }) => {
-        if (msg.type === 'ready') syncConfig();
+        if (msg.type === "ready") syncConfig();
       });
       view.onDidChangeVisibility(() => {
         if (view.visible) syncConfig();
@@ -48,22 +48,22 @@ export function activate(context: vscode.ExtensionContext) {
       webviewOptions: { retainContextWhenHidden: true },
     }),
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('kuaiKuai')) syncConfig();
-    })
+      if (e.affectsConfiguration("kuaiKuai")) syncConfig();
+    }),
   );
 }
 
 function renderHtml(webview: vscode.Webview, root: vscode.Uri): string {
   const uri = (...segments: string[]) =>
     webview.asWebviewUri(vscode.Uri.joinPath(root, ...segments));
-  const nonce = crypto.randomBytes(16).toString('hex');
+  const nonce = crypto.randomBytes(16).toString("hex");
   const csp = [
     "default-src 'none'",
     `connect-src ${webview.cspSource} data: blob:`,
     "style-src 'unsafe-inline'",
     `script-src 'nonce-${nonce}' ${webview.cspSource}`,
     `img-src ${webview.cspSource} data: blob:`,
-  ].join('; ');
+  ].join("; ");
 
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -78,19 +78,19 @@ function renderHtml(webview: vscode.Webview, root: vscode.Uri): string {
   </style>
 </head>
 <body
-  data-model="${uri('media', 'chip_bag.glb')}"
-  data-texture="${uri('media', 'bag_texture.webp')}"
+  data-model="${uri("media", "chip_bag.glb")}"
+  data-texture="${uri("media", "bag_texture.webp")}"
 >
   <div id="stage"></div>
   <script type="importmap" nonce="${nonce}">
     {
       "imports": {
-        "three": "${uri('node_modules', 'three', 'build', 'three.module.js')}",
-        "three/addons/": "${uri('node_modules', 'three', 'examples', 'jsm')}/"
+        "three": "${uri("node_modules", "three", "build", "three.module.js")}",
+        "three/addons/": "${uri("node_modules", "three", "examples", "jsm")}/"
       }
     }
   </script>
-  <script type="module" nonce="${nonce}" src="${uri('webview', 'webview.js')}"></script>
+  <script type="module" nonce="${nonce}" src="${uri("webview", "webview.js")}"></script>
 </body>
 </html>`;
 }

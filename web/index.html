@@ -1,128 +1,157 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>乖乖 Kuai Kuai 3D</title>
-  <link rel="icon" type="image/png" href="./media/icon.png" />
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #181a1f;
-      color: #e5e7eb;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    }
-
-    #stage {
-      width: 100%;
-      height: 100%;
-      cursor: grab;
-    }
-
-    #stage:active {
-      cursor: grabbing;
-    }
-
-    .controls {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(24, 26, 31, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      max-width: calc(100vw - 32px);
-    }
-
-    .controls label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: #9ca3af;
-    }
-
-    .controls input {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 6px;
-      color: #f9fafb;
-      padding: 5px 8px;
-      font-size: 13px;
-      width: 130px;
-      outline: none;
-    }
-
-    .controls input:focus {
-      border-color: #4ade80;
-    }
-
-    .license {
-      position: fixed;
-      bottom: 10px;
-      left: 16px;
-      right: 16px;
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.4;
-      color: rgba(156, 163, 175, 0.72);
-      pointer-events: none;
-    }
-
-    .license a {
-      color: rgba(209, 213, 219, 0.82);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      pointer-events: auto;
-    }
-
-    .license a:hover {
-      color: #4ade80;
-    }
-  </style>
-</head>
-
-<body>
-  <div id="stage"></div>
-  <div class="controls">
-    <label>
-      <span id="blessingLabel">造句</span>
-      <input id="blessingInput" type="text" maxlength="16" placeholder="乖乖" />
-    </label>
-    <label>
-      <span id="expiryLabel">有效日期</span>
-      <input id="expiryInput" type="text" maxlength="20" placeholder="20270604" />
-    </label>
-  </div>
-  <footer class="license">
-    Code: <a href="https://github.com/zuorenchen/kuai-kuai-render" target="_blank" rel="noopener noreferrer">MIT License</a> ·
-    3D Mesh: <a href="https://sketchfab.com/3d-models/package-low-fb44add4533149ab9dc559ec34d1b96c" target="_blank" rel="noopener noreferrer">Package Low</a> by Bowen154 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, modified) ·
-    Photograph of physical 乖乖 (Kuai Kuai) packaging. All 乖乖 artwork, characters, and trademarks belong to 乖乖股份有限公司 (Kuai Kuai Co., Ltd.) and are included for personal/non-commercial display only.
-  </footer>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three/build/three.module.js",
-        "three/addons/": "./vendor/three/examples/jsm/"
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>乖乖 Kuai Kuai 3D</title>
+    <link rel="icon" type="image/png" href="./media/icon.png" />
+    <style>
+      * {
+        box-sizing: border-box;
       }
-    }
-  </script>
-  <script type="module" src="./main.js"></script>
-</body>
 
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #181a1f;
+        color: #e5e7eb;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+          "Microsoft JhengHei", sans-serif;
+      }
+
+      #stage {
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+      }
+
+      #stage:active {
+        cursor: grabbing;
+      }
+
+      .controls {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(24, 26, 31, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        max-width: calc(100vw - 32px);
+      }
+
+      .controls label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: #9ca3af;
+      }
+
+      .controls input {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 6px;
+        color: #f9fafb;
+        padding: 5px 8px;
+        font-size: 13px;
+        width: 130px;
+        outline: none;
+      }
+
+      .controls input:focus {
+        border-color: #4ade80;
+      }
+
+      .license {
+        position: fixed;
+        bottom: 10px;
+        left: 16px;
+        right: 16px;
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.4;
+        color: rgba(156, 163, 175, 0.72);
+        pointer-events: none;
+      }
+
+      .license a {
+        color: rgba(209, 213, 219, 0.82);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        pointer-events: auto;
+      }
+
+      .license a:hover {
+        color: #4ade80;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="stage"></div>
+    <div class="controls">
+      <label>
+        <span id="blessingLabel">造句</span>
+        <input
+          id="blessingInput"
+          type="text"
+          maxlength="16"
+          placeholder="乖乖"
+        />
+      </label>
+      <label>
+        <span id="expiryLabel">有效日期</span>
+        <input
+          id="expiryInput"
+          type="text"
+          maxlength="20"
+          placeholder="20270604"
+        />
+      </label>
+    </div>
+    <footer class="license">
+      Code:
+      <a
+        href="https://github.com/zuorenchen/kuai-kuai-render"
+        target="_blank"
+        rel="noopener noreferrer"
+        >MIT License</a
+      >
+      · 3D Mesh:
+      <a
+        href="https://sketchfab.com/3d-models/package-low-fb44add4533149ab9dc559ec34d1b96c"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Package Low</a
+      >
+      by Bowen154 (<a
+        href="https://creativecommons.org/licenses/by/4.0/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >CC BY 4.0</a
+      >, modified) · Photograph of physical 乖乖 (Kuai Kuai) packaging. All 乖乖
+      artwork, characters, and trademarks belong to 乖乖股份有限公司 (Kuai Kuai
+      Co., Ltd.) and are included for personal/non-commercial display only.
+    </footer>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js"></script>
+  </body>
 </html>

@@ -1,10 +1,10 @@
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-export const DEFAULT_BLESSING = '乖乖';
-export const DEFAULT_EXPIRY = '20270604';
+export const DEFAULT_BLESSING = "乖乖";
+export const DEFAULT_EXPIRY = "20270604";
 
 const TEXTURE_SIZE = 2048;
 const MAX_BLESSING_LEN = 16;
@@ -13,7 +13,7 @@ const MAX_EXPIRY_LEN = 20;
 const loadImg = (src) =>
   new Promise((resolve, reject) => {
     const img = new Image();
-    img.crossOrigin = 'anonymous';
+    img.crossOrigin = "anonymous";
     img.onload = () => resolve(img);
     img.onerror = reject;
     img.src = src;
@@ -37,7 +37,7 @@ export function createKuaiKuaiScene({
     36,
     container.clientWidth / Math.max(container.clientHeight, 1),
     0.1,
-    40
+    40,
   );
   camera.position.set(0.85, 0.23, 5.1);
 
@@ -58,7 +58,11 @@ export function createKuaiKuaiScene({
   keyLight.position.set(3.2, 5.2, 4.4);
   const rimLight = new THREE.DirectionalLight(0x86efac, 0.95);
   rimLight.position.set(-3.4, 3.6, -3.8);
-  scene.add(keyLight, new THREE.HemisphereLight(0xeff6ff, 0x263238, 1.1), rimLight);
+  scene.add(
+    keyLight,
+    new THREE.HemisphereLight(0xeff6ff, 0x263238, 1.1),
+    rimLight,
+  );
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
@@ -70,11 +74,11 @@ export function createKuaiKuaiScene({
   const bagGroup = new THREE.Group();
   scene.add(bagGroup);
 
-  const canvas = Object.assign(document.createElement('canvas'), {
+  const canvas = Object.assign(document.createElement("canvas"), {
     width: TEXTURE_SIZE,
     height: TEXTURE_SIZE,
   });
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext("2d");
 
   const bagTexture = new THREE.CanvasTexture(canvas);
   bagTexture.colorSpace = THREE.SRGBColorSpace;
@@ -100,35 +104,35 @@ export function createKuaiKuaiScene({
     if (baseTextureImg) {
       ctx.drawImage(baseTextureImg, 0, 0, TEXTURE_SIZE, TEXTURE_SIZE);
     } else {
-      ctx.fillStyle = '#48a436';
+      ctx.fillStyle = "#48a436";
       ctx.fillRect(0, 0, TEXTURE_SIZE, TEXTURE_SIZE);
     }
 
-    const text = (blessingText || '').trim().slice(0, MAX_BLESSING_LEN);
+    const text = (blessingText || "").trim().slice(0, MAX_BLESSING_LEN);
     if (text) {
       const fontSize = text.length > 11 ? 52 : text.length > 7 ? 64 : 78;
 
       ctx.save();
       ctx.translate(976, 1355);
       ctx.rotate(-0.015);
-      ctx.fillStyle = '#111827';
+      ctx.fillStyle = "#111827";
       ctx.font = `900 ${fontSize}px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
       ctx.fillText(text, 0, 0);
       ctx.restore();
     }
 
-    const exp = (expiryDate || '').trim().slice(0, MAX_EXPIRY_LEN);
+    const exp = (expiryDate || "").trim().slice(0, MAX_EXPIRY_LEN);
     if (exp) {
       const fontSize = exp.length > 14 ? 18 : 22;
 
       ctx.save();
       ctx.translate(264, 552);
-      ctx.fillStyle = '#1f2937';
+      ctx.fillStyle = "#1f2937";
       ctx.font = `600 ${fontSize}px "Consolas", "Courier New", monospace`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
       ctx.fillText(exp, 0, 0);
       ctx.restore();
     }
@@ -158,7 +162,7 @@ export function createKuaiKuaiScene({
   });
 
   const onContextLost = (e) => e.preventDefault();
-  renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+  renderer.domElement.addEventListener("webglcontextlost", onContextLost);
 
   const resizeObserver = new ResizeObserver(() => {
     camera.aspect = container.clientWidth / Math.max(container.clientHeight, 1);
@@ -187,11 +191,17 @@ export function createKuaiKuaiScene({
   return {
     setConfig(next = {}) {
       let dirty = false;
-      if (typeof next.blessingText === 'string' && next.blessingText !== blessingText) {
+      if (
+        typeof next.blessingText === "string" &&
+        next.blessingText !== blessingText
+      ) {
         blessingText = next.blessingText;
         dirty = true;
       }
-      if (typeof next.expiryDate === 'string' && next.expiryDate !== expiryDate) {
+      if (
+        typeof next.expiryDate === "string" &&
+        next.expiryDate !== expiryDate
+      ) {
         expiryDate = next.expiryDate;
         dirty = true;
       }
@@ -201,7 +211,10 @@ export function createKuaiKuaiScene({
       disposed = true;
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
-      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.removeEventListener(
+        "webglcontextlost",
+        onContextLost,
+      );
       controls.dispose();
       bagGroup.traverse((obj) => {
         if (obj.isMesh) obj.geometry?.dispose();
