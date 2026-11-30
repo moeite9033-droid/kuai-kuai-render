@@ -2,6 +2,8 @@ import * as crypto from 'crypto';
 import * as vscode from 'vscode';
 
 const VIEW_ID = 'vscode-kuai-kuai.renderView';
+const DEFAULT_BLESSING = '乖乖';
+const DEFAULT_EXPIRY = '20270604';
 
 export function activate(context: vscode.ExtensionContext) {
   let activeView: vscode.WebviewView | undefined;
@@ -11,8 +13,8 @@ export function activate(context: vscode.ExtensionContext) {
     const cfg = vscode.workspace.getConfiguration('kuaiKuai');
     activeView.webview.postMessage({
       type: 'config',
-      blessingText: cfg.get<string>('blessingText', '乖乖'),
-      expiryDate: cfg.get<string>('expiryDate', '20270604 B6'),
+      blessingText: cfg.get<string>('blessingText', DEFAULT_BLESSING),
+      expiryDate: cfg.get<string>('expiryDate', DEFAULT_EXPIRY),
     });
   };
 

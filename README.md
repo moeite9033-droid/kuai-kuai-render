@@ -1,8 +1,8 @@
-# vscode-kuai-kuai
+# kuai-kuai-render
 
 [![VS Code Marketplace](https://vsmarketplacebadges.dev/version/ZuoRenChen.vscode-kuai-kuai.svg)](https://marketplace.visualstudio.com/items?itemName=ZuoRenChen.vscode-kuai-kuai) [![Open VSX Version](https://img.shields.io/open-vsx/v/ZuoRenChen/vscode-kuai-kuai)](https://open-vsx.org/extension/ZuoRenChen/vscode-kuai-kuai)
 
-VS Code extension interactive display of a 3D 乖乖 (Kuai Kuai) render
+Interactive 3D 乖乖 (Kuai Kuai) render — available as a [web app](https://zuorenchen.github.io/kuai-kuai-render/) and a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=ZuoRenChen.vscode-kuai-kuai).
 
 ![VS Code Kuai Kuai 3D preview](media/vscode_screen_record.gif)
 
@@ -14,7 +14,7 @@ VS Code extension interactive display of a 3D 乖乖 (Kuai Kuai) render
 ```json
 {
   "kuaiKuai.blessingText": "乖乖",
-  "kuaiKuai.expiryDate": "20270604 B6"
+  "kuaiKuai.expiryDate": "20270604"
 }
 ```
 
@@ -25,6 +25,10 @@ npm install
 npm run compile
 # Press F5 in VS Code to launch, or package a .vsix:
 npx @vscode/vsce package
+
+# Build and preview the web version locally:
+npm run build:web
+npx serve dist-web
 ```
 
 ## Assets & Licensing

@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zuorenchen/vscode-kuai-kuai.git"
+    "url": "https://github.com/zuorenchen/kuai-kuai-render.git"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -37,7 +37,7 @@
         },
         "kuaiKuai.expiryDate": {
           "type": "string",
-          "default": "20270604 B6",
+          "default": "20270604",
           "description": "Custom expiry date printed on the top-left back label."
         }
       }
@@ -45,7 +45,8 @@
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./"
+    "compile": "tsc -p ./",
+    "build:web": "node scripts/build-web.mjs"
   },
   "dependencies": {
     "three": "^0.170.0"

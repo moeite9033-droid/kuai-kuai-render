@@ -1,6 +1,9 @@
 .vscode/**
 .github/**
 src/**
+web/**
+scripts/**
+dist-web/**
 media/demo.gif
 media/demo.mp4
 media/vscode_screen_record.gif
