@@ -46,11 +46,34 @@ jobs:
           NEW_VERSION=$(node -p "require('./package.json').version")
           echo "version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
 
+      - name: Update CHANGELOG.md
+        env:
+          NEW_VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = "CHANGELOG.md";
+            if (!fs.existsSync(path)) process.exit(0);
+            const ver = process.env.NEW_VERSION;
+            const date = new Date().toISOString().slice(0, 10);
+            let md = fs.readFileSync(path, "utf8");
+            if (md.includes(`## [${ver}]`)) process.exit(0);
+            md = md.replace(
+              /^## \[Unreleased\]\r?$/m,
+              `## [Unreleased]\n\n## [${ver}] - ${date}`
+            );
+            md = md.replace(
+              /^\[Unreleased\]: (.+)\/compare\/(v[^.\s]+(?:\.[^.\s]+)*)\.\.\.HEAD\r?$/m,
+              `[Unreleased]: $1/compare/v${ver}...HEAD\n[${ver}]: $1/compare/$2...v${ver}`
+            );
+            fs.writeFileSync(path, md);
+          '
+
       - name: Commit and push tag
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json
+          git add package.json package-lock.json CHANGELOG.md
           git commit -m "chore: release v${{ steps.bump.outputs.version }}"
           git tag "v${{ steps.bump.outputs.version }}"
           git push

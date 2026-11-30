@@ -31,6 +31,10 @@ npm run build:web
 npx serve dist-web
 ```
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## Assets & Licensing
 Extension source code is licensed under the MIT License (`LICENSE`). Third-party assets retain their respective rights:
 - 3D mesh (`media/chip_bag.glb`): *Package Low* by Bowen154 (`https://sketchfab.com/3d-models/package-low-fb44add4533149ab9dc559ec34d1b96c`), licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Modifications: extracted a single bag mesh from the original scene and replaced its original material/textures with a custom UV texture map.
