@@ -1,0 +1,5 @@
+node_modules/
+out/
+dist-web/
+package-lock.json
+.github/workflows/

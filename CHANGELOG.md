@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Push formatting workflow (`.github/workflows/format.yml`) using Prettier default settings with `.prettierignore`.
 - Web app screen recording (`docs/web_screen_record.gif`) displayed side-by-side with the VS Code preview in `README.md`.
 
 ### Changed
