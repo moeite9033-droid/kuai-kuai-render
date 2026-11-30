@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Web app screen recording (`media/web_screen_record.gif`) displayed side-by-side with the VS Code preview in `README.md`.
+
+### Changed
+- Simplified `.vscodeignore` media exclusions using `media/*.gif`, `media/*.mp4`, and `media/*.jpg`.
+
 ## [1.1.1] - 2026-11-30
 
 ### Added

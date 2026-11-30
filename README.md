@@ -2,12 +2,14 @@
 
 [![VS Code Marketplace](https://vsmarketplacebadges.dev/version/ZuoRenChen.vscode-kuai-kuai.svg)](https://marketplace.visualstudio.com/items?itemName=ZuoRenChen.vscode-kuai-kuai) [![Open VSX Version](https://img.shields.io/open-vsx/v/ZuoRenChen/vscode-kuai-kuai)](https://open-vsx.org/extension/ZuoRenChen/vscode-kuai-kuai)
 
-Interactive 3D 乖乖 (Kuai Kuai) render — available as a [web app](https://zuorenchen.github.io/kuai-kuai-render/) and a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=ZuoRenChen.vscode-kuai-kuai).
+Interactive 3D 乖乖 (Kuai Kuai) render.
 
-![VS Code Kuai Kuai 3D preview](media/vscode_screen_record.gif)
+| [Web App](https://zuorenchen.github.io/kuai-kuai-render/) | [VS Code Extension](https://marketplace.visualstudio.com/items?itemName=ZuoRenChen.vscode-kuai-kuai) |
+| :---: | :---: |
+| <img src="media/web_screen_record.gif" alt="Web Kuai Kuai 3D preview" height="200" /> | <img src="media/vscode_screen_record.gif" alt="VS Code Kuai Kuai 3D preview" height="200" /> |
 
-- [3D Render (GIF)](media/demo.gif)
-- [3D Render (MP4)](media/demo.mp4)
+- [3D Render Demo (GIF)](media/demo.gif)
+- [3D Render Demo (MP4)](media/demo.mp4)
 
 ## Setting
 
