@@ -5,8 +5,8 @@
 Interactive 3D 乖乖 (Kuai Kuai) render.
 
 |              [Web App](https://zuorenchen.github.io/kuai-kuai-render/)               | [VS Code Extension](https://marketplace.visualstudio.com/items?itemName=ZuoRenChen.vscode-kuai-kuai) & [open vsx](https://open-vsx.org/extension/ZuoRenChen/vscode-kuai-kuai) |
-| :----------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: |
-| <img src="docs/web_screen_record.gif" alt="Web Kuai Kuai 3D preview" height="200" /> |     <img src="docs/vscode_screen_record.gif" alt="VS Code Kuai Kuai 3D preview" height="200" />      |
+| :----------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/web_screen_record.gif" alt="Web Kuai Kuai 3D preview" height="200" /> |                                          <img src="docs/vscode_screen_record.gif" alt="VS Code Kuai Kuai 3D preview" height="200" />                                          |
 
 - [3D Render Demo (GIF)](docs/demo.gif)
 - [3D Render Demo (MP4)](docs/demo.mp4)
