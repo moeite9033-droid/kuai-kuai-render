@@ -1,4 +1,4 @@
-import { createKuaiKuaiScene } from './kuaiKuaiRenderer.js';
+import { createKuaiKuaiScene } from '../shared/kuaiKuaiRenderer.js';
 
 const vscode = acquireVsCodeApi();
 const stage = document.getElementById('stage');

@@ -4,8 +4,7 @@ src/**
 web/**
 scripts/**
 dist-web/**
-media/*.gif
-media/*.mp4
+docs/**
 .gitignore
 tsconfig.json
 **/*.ts

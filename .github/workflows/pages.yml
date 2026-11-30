@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - 'web/**'
-      - 'media/kuaiKuaiRenderer.js'
+      - 'shared/**'
       - 'media/chip_bag.glb'
       - 'media/bag_texture.webp'
       - 'media/icon.png'

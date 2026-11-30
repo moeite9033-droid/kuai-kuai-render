@@ -25,6 +25,8 @@ export function activate(context: vscode.ExtensionContext) {
         enableScripts: true,
         localResourceRoots: [
           vscode.Uri.joinPath(context.extensionUri, 'media'),
+          vscode.Uri.joinPath(context.extensionUri, 'shared'),
+          vscode.Uri.joinPath(context.extensionUri, 'webview'),
           vscode.Uri.joinPath(context.extensionUri, 'node_modules', 'three'),
         ],
       };
@@ -88,7 +90,7 @@ function renderHtml(webview: vscode.Webview, root: vscode.Uri): string {
       }
     }
   </script>
-  <script type="module" nonce="${nonce}" src="${uri('media', 'webview.js')}"></script>
+  <script type="module" nonce="${nonce}" src="${uri('webview', 'webview.js')}"></script>
 </body>
 </html>`;
 }

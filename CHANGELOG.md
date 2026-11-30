@@ -8,10 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Web app screen recording (`media/web_screen_record.gif`) displayed side-by-side with the VS Code preview in `README.md`.
+- Web app screen recording (`docs/web_screen_record.gif`) displayed side-by-side with the VS Code preview in `README.md`.
 
 ### Changed
-- Simplified `.vscodeignore` media exclusions using `media/*.gif`, `media/*.mp4`, and `media/*.jpg`.
+- Restructured folders to separate runtime assets (`media/`), shared 3D renderer (`shared/kuaiKuaiRenderer.js`), VS Code webview wrapper (`webview/webview.js`), and README demo/recording media (`docs/`).
+- Excluded `docs/**` from `.vsix` packages in `.vscodeignore`.
 
 ## [1.1.1] - 2026-11-30
 

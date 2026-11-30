@@ -18,7 +18,7 @@ const copy = (srcRel, destRel) => {
 copy('web', '.');
 
 for (const asset of [
-  'media/kuaiKuaiRenderer.js',
+  'shared/kuaiKuaiRenderer.js',
   'media/chip_bag.glb',
   'media/bag_texture.webp',
   'media/icon.png',

@@ -2,7 +2,7 @@ import {
   createKuaiKuaiScene,
   DEFAULT_BLESSING,
   DEFAULT_EXPIRY,
-} from './media/kuaiKuaiRenderer.js';
+} from './shared/kuaiKuaiRenderer.js';
 
 const isZh = (navigator.languages?.[0] || navigator.language || '')
   .toLowerCase()
