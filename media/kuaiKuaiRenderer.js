@@ -79,6 +79,8 @@ export function createKuaiKuaiScene({
   const bagTexture = new THREE.CanvasTexture(canvas);
   bagTexture.colorSpace = THREE.SRGBColorSpace;
   bagTexture.wrapS = bagTexture.wrapT = THREE.ClampToEdgeWrapping;
+  bagTexture.repeat.x = -1;
+  bagTexture.offset.x = 0.953;
   bagTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
   const bagMaterial = new THREE.MeshPhysicalMaterial({
@@ -104,14 +106,10 @@ export function createKuaiKuaiScene({
 
     const text = (blessingText || '').trim().slice(0, MAX_BLESSING_LEN);
     if (text) {
-      const yTop = Math.round((1 - 0.8243) * TEXTURE_SIZE);
-      const yBot = Math.round((1 - 0.1103) * TEXTURE_SIZE);
-      const xLeft = Math.round(0.239 * TEXTURE_SIZE);
-      const xRight = Math.round(0.713 * TEXTURE_SIZE);
       const fontSize = text.length > 11 ? 52 : text.length > 7 ? 64 : 78;
 
       ctx.save();
-      ctx.translate(xLeft + (xRight - xLeft) * 0.5, yTop + (yBot - yTop) * 0.715);
+      ctx.translate(976, 1355);
       ctx.rotate(-0.015);
       ctx.fillStyle = '#111827';
       ctx.font = `900 ${fontSize}px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif`;
@@ -126,7 +124,7 @@ export function createKuaiKuaiScene({
       const fontSize = exp.length > 14 ? 18 : 22;
 
       ctx.save();
-      ctx.translate(240, 447);
+      ctx.translate(264, 552);
       ctx.fillStyle = '#1f2937';
       ctx.font = `600 ${fontSize}px "Consolas", "Courier New", monospace`;
       ctx.textAlign = 'center';
@@ -155,7 +153,7 @@ export function createKuaiKuaiScene({
     const size = box.getSize(new THREE.Vector3());
     model.position.sub(box.getCenter(new THREE.Vector3()));
     const scale = 2.86 / Math.max(size.y, 0.001);
-    model.scale.set(scale * 1.08, scale, scale * 1.05);
+    model.scale.set(-scale * 1.24, scale * 0.96, scale * 1.15);
     bagGroup.add(model);
   });
 
