@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Top-right GitHub, VS Code Marketplace, and Open VSX badges bar in the web app (`web/index.html`).
+
+### Changed
+
+- Improved responsive phone and tablet layout in `web/index.html` with a wrapping `.topbar` flex container and compact controls/badges to prevent overlap at narrow viewport widths.
+
 ## [1.2.0] - 2026-11-30
 
 ### Added

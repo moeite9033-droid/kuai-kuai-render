@@ -34,10 +34,20 @@
         cursor: grabbing;
       }
 
-      .controls {
+      .topbar {
         position: fixed;
         top: 16px;
         left: 16px;
+        right: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        pointer-events: none;
+      }
+
+      .controls {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
@@ -47,7 +57,8 @@
         background: rgba(24, 26, 31, 0.78);
         border: 1px solid rgba(255, 255, 255, 0.12);
         backdrop-filter: blur(10px);
-        max-width: calc(100vw - 32px);
+        max-width: 100%;
+        pointer-events: auto;
       }
 
       .controls label {
@@ -71,6 +82,113 @@
 
       .controls input:focus {
         border-color: #4ade80;
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(24, 26, 31, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        max-width: 100%;
+        pointer-events: auto;
+      }
+
+      .badges a {
+        display: inline-flex;
+        align-items: center;
+        opacity: 0.92;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+
+      .badges a:hover {
+        opacity: 1;
+        transform: translateY(-1px);
+      }
+
+      .badges img {
+        display: block;
+        height: 20px;
+      }
+
+      @media (max-width: 960px) {
+        .controls {
+          padding: 8px 10px;
+          gap: 8px;
+        }
+
+        .controls label {
+          font-size: 12px;
+        }
+
+        .controls input {
+          width: 96px;
+          padding: 4px 6px;
+          font-size: 12px;
+        }
+
+        .badges {
+          padding: 8px 10px;
+          gap: 6px;
+        }
+
+        .badges img {
+          height: 17px;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .topbar {
+          top: 10px;
+          left: 10px;
+          right: 10px;
+          justify-content: center;
+          gap: 6px;
+        }
+
+        .controls {
+          width: 100%;
+          justify-content: center;
+          padding: 6px 8px;
+          gap: 6px 10px;
+          border-radius: 10px;
+        }
+
+        .controls label {
+          font-size: 11px;
+          gap: 4px;
+        }
+
+        .controls input {
+          width: 74px;
+          padding: 3px 6px;
+          font-size: 11px;
+        }
+
+        .badges {
+          width: 100%;
+          justify-content: center;
+          padding: 5px 8px;
+          gap: 5px;
+          border-radius: 10px;
+        }
+
+        .badges img {
+          height: 15px;
+        }
+
+        .license {
+          bottom: 8px;
+          left: 10px;
+          right: 10px;
+          font-size: 9px;
+          line-height: 1.35;
+        }
       }
 
       .license {
@@ -100,26 +218,63 @@
 
   <body>
     <div id="stage"></div>
-    <div class="controls">
-      <label>
-        <span id="blessingLabel">造句</span>
-        <input
-          id="blessingInput"
-          type="text"
-          maxlength="16"
-          placeholder="乖乖"
-        />
-      </label>
-      <label>
-        <span id="expiryLabel">有效日期</span>
-        <input
-          id="expiryInput"
-          type="text"
-          maxlength="20"
-          placeholder="20270604"
-        />
-      </label>
-    </div>
+    <header class="topbar">
+      <div class="controls">
+        <label>
+          <span id="blessingLabel">造句</span>
+          <input
+            id="blessingInput"
+            type="text"
+            maxlength="16"
+            placeholder="乖乖"
+          />
+        </label>
+        <label>
+          <span id="expiryLabel">有效日期</span>
+          <input
+            id="expiryInput"
+            type="text"
+            maxlength="20"
+            placeholder="20270604"
+          />
+        </label>
+      </div>
+      <nav class="badges" aria-label="Links">
+        <a
+          href="https://github.com/zuorenchen/kuai-kuai-render"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub Repository"
+        >
+          <img
+            src="https://img.shields.io/badge/GitHub-kuai--kuai--render-24292f?logo=github"
+            alt="GitHub"
+          />
+        </a>
+        <a
+          href="https://marketplace.visualstudio.com/items?itemName=ZuoRenChen.vscode-kuai-kuai"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="VS Code Marketplace"
+        >
+          <img
+            src="https://vsmarketplacebadges.dev/version/ZuoRenChen.vscode-kuai-kuai.svg"
+            alt="VS Code Marketplace"
+          />
+        </a>
+        <a
+          href="https://open-vsx.org/extension/ZuoRenChen/vscode-kuai-kuai"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open VSX Registry"
+        >
+          <img
+            src="https://img.shields.io/open-vsx/v/ZuoRenChen/vscode-kuai-kuai"
+            alt="Open VSX Version"
+          />
+        </a>
+      </nav>
+    </header>
     <footer class="license">
       Code:
       <a
