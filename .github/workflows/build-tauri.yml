@@ -1,0 +1,117 @@
+name: Build Windows Tauri EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-tauri:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies and build web
+        run: |
+          npm ci
+          npm run build:web
+
+      - name: Setup Tauri project
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path tauri-app/src-tauri/src | Out-Null
+          New-Item -ItemType Directory -Force -Path tauri-app/src-tauri/icons | Out-Null
+          Copy-Item -Recurse -Force dist-web tauri-app/dist-web
+          Copy-Item -Force icon.ico tauri-app/src-tauri/icons/icon.ico
+
+          @'
+          {
+            "name": "kuai-kuai-render-tauri",
+            "version": "1.0.0",
+            "private": true,
+            "scripts": {
+              "tauri": "tauri"
+            },
+            "devDependencies": {
+              "@tauri-apps/cli": "^2.0.0"
+            }
+          }
+          '@ | Set-Content -Encoding UTF8 tauri-app/package.json
+
+          @'
+          [package]
+          name = "kuai-kuai-render-tauri"
+          version = "1.0.0"
+          edition = "2021"
+
+          [build-dependencies]
+          tauri-build = { version = "2", features = [] }
+
+          [dependencies]
+          tauri = { version = "2", features = [] }
+          '@ | Set-Content -Encoding UTF8 tauri-app/src-tauri/Cargo.toml
+
+          @'
+          fn main() {
+              tauri_build::build()
+          }
+          '@ | Set-Content -Encoding UTF8 tauri-app/src-tauri/build.rs
+
+          @'
+          #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+          fn main() {
+              tauri::Builder::default()
+                  .run(tauri::generate_context!())
+                  .expect("error while running tauri application");
+          }
+          '@ | Set-Content -Encoding UTF8 tauri-app/src-tauri/src/main.rs
+
+          @'
+          {
+            "$schema": "https://schema.tauri.app/config/2",
+            "productName": "KuaiKuaiRender",
+            "version": "1.0.0",
+            "identifier": "com.kuaikuairender.tauri",
+            "build": {
+              "frontendDist": "../dist-web"
+            },
+            "app": {
+              "windows": [
+                {
+                  "title": "KuaiKuaiRender",
+                  "width": 1200,
+                  "height": 800
+                }
+              ]
+            },
+            "bundle": {
+              "active": true,
+              "targets": ["nsis"],
+              "icon": [
+                "icons/icon.ico"
+              ]
+            }
+          }
+          '@ | Set-Content -Encoding UTF8 tauri-app/src-tauri/tauri.conf.json
+
+      - name: Build Tauri app
+        working-directory: tauri-app
+        run: |
+          npm install
+          npm run tauri build
+
+      - name: Upload Tauri EXE artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: KuaiKuaiRender-Tauri-EXE
+          path: |
+            tauri-app/src-tauri/target/release/kuai-kuai-render-tauri.exe
+            tauri-app/src-tauri/target/release/bundle/nsis/*.exe
