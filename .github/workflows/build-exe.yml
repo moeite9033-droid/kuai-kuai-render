@@ -25,6 +25,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path electron-app | Out-Null
           Copy-Item -Recurse -Force dist-web electron-app/dist-web
+          Copy-Item -Force icon.ico electron-app/icon.ico
           @'
           const { app, BrowserWindow } = require('electron');
           const path = require('path');
@@ -53,7 +54,8 @@ jobs:
               "appId": "com.kuaikuairender.app",
               "productName": "KuaiKuaiRender",
               "win": {
-                "target": "portable"
+                "target": "portable",
+                "icon": "icon.ico"
               }
             }
           }
