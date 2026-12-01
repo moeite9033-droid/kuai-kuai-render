@@ -1,0 +1,72 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies and build web
+        run: |
+          npm ci
+          npm run build:web
+
+      - name: Setup Electron wrapper
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path electron-app | Out-Null
+          Copy-Item -Recurse -Force dist-web electron-app/dist-web
+          @'
+          const { app, BrowserWindow } = require('electron');
+          const path = require('path');
+
+          function createWindow() {
+            const win = new BrowserWindow({
+              width: 1200,
+              height: 800,
+              autoHideMenuBar: true
+            });
+            win.loadFile(path.join(__dirname, 'dist-web', 'index.html'));
+          }
+
+          app.whenReady().then(createWindow);
+          app.on('window-all-closed', () => {
+            if (process.platform !== 'darwin') app.quit();
+          });
+          '@ | Set-Content -Encoding UTF8 electron-app/main.js
+
+          @'
+          {
+            "name": "kuai-kuai-render-desktop",
+            "version": "1.0.0",
+            "main": "main.js",
+            "build": {
+              "appId": "com.kuaikuairender.app",
+              "productName": "KuaiKuaiRender",
+              "win": {
+                "target": "portable"
+              }
+            }
+          }
+          '@ | Set-Content -Encoding UTF8 electron-app/package.json
+
+      - name: Package Windows EXE
+        working-directory: electron-app
+        run: |
+          npm install --save-dev electron electron-builder
+          npx electron-builder --win portable
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KuaiKuaiRender-Windows-EXE
+          path: electron-app/dist/*.exe
