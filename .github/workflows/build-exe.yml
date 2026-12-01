@@ -54,7 +54,7 @@ jobs:
               "appId": "com.kuaikuairender.app",
               "productName": "KuaiKuaiRender",
               "win": {
-                "target": "portable",
+                "target": "nsis",
                 "icon": "icon.ico"
               }
             }
@@ -65,7 +65,7 @@ jobs:
         working-directory: electron-app
         run: |
           npm install --save-dev electron electron-builder
-          npx electron-builder --win portable
+          npx electron-builder --win nsis
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
