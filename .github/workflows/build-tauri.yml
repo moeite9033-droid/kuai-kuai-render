@@ -29,67 +29,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path tauri-app/src-tauri/src | Out-Null
           New-Item -ItemType Directory -Force -Path tauri-app/src-tauri/icons | Out-Null
           Copy-Item -Recurse -Force dist-web tauri-app/dist-web
-          # 自動將 256x256 原圖加上淺色圓角底板並輸出多尺寸 icon.ico
-          Add-Type -AssemblyName System.Drawing
-          $srcStream = [System.IO.File]::OpenRead("icon.ico")
-          $srcIcon = New-Object System.Drawing.Icon($srcStream, 256, 256)
-          $srcBmp = $srcIcon.ToBitmap()
-          $srcStream.Close()
-
-          $sizes = @(16, 24, 32, 48, 64, 128, 256)
-          $ms = New-Object System.IO.MemoryStream
-          $bw = New-Object System.IO.BinaryWriter($ms)
-
-          # ICO Header
-          $bw.Write([uint16]0)
-          $bw.Write([uint16]1)
-          $bw.Write([uint16]$sizes.Count)
-
-          $imgBuffers = @()
-          foreach ($s in $sizes) {
-            $bmp = New-Object System.Drawing.Bitmap($s, $s)
-            $g = [System.Drawing.Graphics]::FromImage($bmp)
-            $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
-            $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-
-            # 畫上柔和白底圓角背板，避免深藍頭髮在深色工作列糊掉
-            $pad = [Math]::Max(1, [int]($s * 0.06))
-            $rect = New-Object System.Drawing.Rectangle($pad, $pad, ($s - $pad * 2), ($s - $pad * 2))
-            $bgBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(248, 249, 250))
-            $g.FillEllipse($bgBrush, $rect)
-
-            # 將角色主體置中放入圓框內（保留清楚輪廓）
-            $innerPad = [Math]::Max(1, [int]($s * 0.12))
-            $innerRect = New-Object System.Drawing.Rectangle($innerPad, $innerPad, ($s - $innerPad * 2), ($s - $innerPad * 2))
-            $g.DrawImage($srcBmp, $innerRect)
-            $g.Dispose()
-
-            $pngStream = New-Object System.IO.MemoryStream
-            $bmp.Save($pngStream, [System.Drawing.Imaging.ImageFormat]::Png)
-            $imgBuffers += ,($pngStream.ToArray())
-            $bmp.Dispose()
-          }
-
-          $offset = 6 + (16 * $sizes.Count)
-          for ($i = 0; $i -lt $sizes.Count; $i++) {
-            $s = $sizes[$i]
-            $buf = $imgBuffers[$i]
-           [byte]$icoDim = if ($s -eq 256) { 0 } else { $s }
-            $bw.Write($icoDim)
-            $bw.Write($icoDim)
-            $bw.Write([byte]0)
-            $bw.Write([byte]0)
-            $bw.Write([uint16]1)
-            $bw.Write([uint16]32)
-            $bw.Write([uint32]$buf.Length)
-            $bw.Write([uint32]$offset)
-            $offset += $buf.Length
-          }
-          foreach ($buf in $imgBuffers) {
-            $bw.Write($buf)
-          }
-          $bw.Flush()
-          [System.IO.File]::WriteAllBytes("tauri-app/src-tauri/icons/icon.ico", $ms.ToArray())
+          Copy-Item -Force icon.ico tauri-app/src-tauri/icons/icon.ico
 
           @'
           {
