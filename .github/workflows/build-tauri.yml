@@ -74,8 +74,9 @@ jobs:
           for ($i = 0; $i -lt $sizes.Count; $i++) {
             $s = $sizes[$i]
             $buf = $imgBuffers[$i]
-            $bw.Write([byte](if ($s -eq 256) { 0 } else { $s }))
-            $bw.Write([byte](if ($s -eq 256) { 0 } else { $s }))
+           [byte]$icoDim = if ($s -eq 256) { 0 } else { $s }
+            $bw.Write($icoDim)
+            $bw.Write($icoDim)
             $bw.Write([byte]0)
             $bw.Write([byte]0)
             $bw.Write([uint16]1)
